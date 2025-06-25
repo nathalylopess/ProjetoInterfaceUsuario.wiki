@@ -226,4 +226,53 @@ export default function ListaTarefas() {
 }
 ```
 
+# Condições e Estruturas Condicionais em React 
+
+No React (e no JavaScript em geral), controlamos o que vai aparecer na interface usando condições.
+
+---
+
+### 1. if antes do return
+
+Use quando precisa escolher entre retornar um componente inteiro:
+
+```jsx
+if (logado) {
+  return <h2>Bem-vindo(a) de volta!</h2>;
+}
+
+return <button onClick={() => setLogado(true)}>Entrar</button>;
+``` 
+
+### 2. Operador ternário (? :)
+
+Bom para expressões curtas e simples:
+
+```jsx
+<p>{logado ? "Bem-vindo(a)!" : "Você precisa logar."}</p>
+``` 
+
+### 3. Operador &&
+
+Útil quando só quer renderizar algo se a condição for verdadeira:
+
+```jsx
+{logado && <button>Sair</button>}
+```
+
+### 4. if/else em funções auxiliares
+
+Para lógica mais complexa com vários casos:
+
+```jsx
+function exibirMensagem(idade) {
+  if (idade < 18) return "Menor de idade";
+  else if (idade < 60) return "Adulto";
+  return "Idoso";
+}
+
+<p>{exibirMensagem(idade)}</p>
+``` 
+
+
 
