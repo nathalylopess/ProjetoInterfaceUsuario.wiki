@@ -29,3 +29,27 @@ useEffect(() => {
   console.log("Renderizou!");
 });
 ```
+
+### Exemplo de Código
+
+```bash
+useEffect(() => {
+  const fetchUsuarios = async () => {
+    try {
+      const response = await fetch('https://jsonplaceholder.typicode.com/users'); 
+      const data = await response.json(); 
+      setUsuarios(data); 
+    } catch (error) {
+      console.error("Erro ao buscar usuários:", error);
+    }
+  }
+
+  fetchUsuarios();
+}, [id])
+
+```
+
+* `fetch` é uma função nativa do JavaScript para fazer requisições HTTP (para APIs, páginas web, etc).
+* `await` faz o código esperar até a requisição ser concluída e retornar uma resposta.
+* `response.json()` lê o conteúdo da resposta e converte o corpo para JSON, também uma promessa, por isso await.
+* `setUsuarios(data)` atualiza o estado do componente com os dados que vieram da API.
